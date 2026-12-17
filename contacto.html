@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto · Guadalupe Menéndez</title>
+<style>
+:root{--negro:#0E0E0D;--tiza:#F1EFE8;--tiza-suave:rgba(241,239,232,.6);--linea:rgba(241,239,232,.22)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--negro);color:var(--tiza);font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;min-height:100vh;line-height:1.6}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;background:var(--negro);z-index:10;padding:16px 4vw 0;display:flex;flex-direction:column;gap:12px}
+.volver{display:inline-flex;align-items:center;gap:10px;font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;padding-bottom:12px}
+.volver span{font-size:20px;line-height:1}
+.carpetas{display:flex;gap:6px;list-style:none;overflow-x:auto;border-bottom:1px solid var(--linea)}
+.carpetas a{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;padding:10px 16px;border:1px solid var(--linea);border-bottom:none;border-radius:12px 12px 0 0;opacity:.45;white-space:nowrap;margin-bottom:-1px}
+.carpetas a:hover{opacity:.9}
+.carpetas a.activo{opacity:1;color:#FFFFFF;font-weight:800;background:rgba(241,239,232,.14);border-color:var(--tiza)}
+main{padding:120px 6vw 160px}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:var(--tiza-suave);margin-bottom:22px}
+h1{font-size:clamp(44px,7vw,96px);font-weight:800;letter-spacing:-.03em;line-height:.95}
+.pendiente{margin-top:40px;color:var(--tiza-suave);font-style:italic}
+</style>
+</head>
+<body>
+<nav>
+  <a class="volver" href="index.html"><span>←</span> Volver</a>
+  <ul class="carpetas">
+    <li><a href="index.html#pagina-sobre">Sobre mí</a></li>
+    <li><a href="apertura.html">Apertura</a></li>
+    <li><a href="estrategia.html">Estrategia</a></li>
+    <li><a href="redes.html">Redes</a></li>
+    <li><a href="editorial.html">Editorial</a></li>
+    <li><a href="espacio.html">Espacio y packaging</a></li>
+    <li><a href="contacto.html" class="activo">Contacto</a></li>
+  </ul>
+</nav>
+<main>
+  <div class="label">Contacto</div>
+  <h1>Contacto</h1>
+  <p class="pendiente">Contenido pendiente.</p>
+</main>
+</body>
+</html>
