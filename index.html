@@ -175,12 +175,12 @@ footer{padding:40px 6vw;font-size:12px;display:flex;justify-content:space-betwee
   <a class="logo" href="#inicio">Hacelo visual</a>
   <ul class="carpetas">
     <li><a href="#pagina-sobre" data-r="sobre">Sobre mí</a></li>
-    <li><a href="#apertura" data-r="apertura">Apertura</a></li>
-    <li><a href="#estrategia" data-r="estrategia">Estrategia</a></li>
-    <li><a href="#redes" data-r="redes">Redes</a></li>
-    <li><a href="#editorial" data-r="editorial">Editorial</a></li>
-    <li><a href="#espacio" data-r="espacio">Espacio y packaging</a></li>
-    <li><a href="#contacto" data-r="contacto">Contacto</a></li>
+    <li><a href="apertura.html" data-r="apertura">Apertura</a></li>
+    <li><a href="estrategia.html" data-r="estrategia">Estrategia</a></li>
+    <li><a href="redes.html" data-r="redes">Redes</a></li>
+    <li><a href="editorial.html" data-r="editorial">Editorial</a></li>
+    <li><a href="espacio.html" data-r="espacio">Espacio y packaging</a></li>
+    <li><a href="contacto.html" data-r="contacto">Contacto</a></li>
   </ul>
 </nav>
 
@@ -416,8 +416,9 @@ function actualizarProgreso() {
 }
 window.addEventListener('scroll', actualizarProgreso, { passive: true });
 
-// 5) carpetas: se marcan solo cuando se abre la página de Sobre mí
+// 5) carpetas: cada una lleva a su capítulo desarrollado y se marca el que está en pantalla
 const carpetas = document.querySelectorAll('.carpetas a');
+// las carpetas se marcan solo cuando se abre la página de Sobre mí; en la landing ninguna queda en blanco
 function marcarCarpeta() {
   const enSobre = document.body.classList.contains('vista-sobre');
   carpetas.forEach(a => a.classList.toggle('activo', enSobre && a.dataset.r === 'sobre'));
@@ -488,7 +489,7 @@ function moverA(p, f, c) {
   posicionar(p);
 }
 
-// cada letra se estira para ocupar la casilla de borde a borde
+// cada letra se estira para ocupar la casilla de borde a borde, como la m de la referencia
 const medidor = document.createElement('canvas').getContext('2d');
 function letraAlBorde(letra, S) {
   // la i se dibuja una sola vez: punto arriba y palo centrado, de borde a borde de la casilla
@@ -501,7 +502,7 @@ function letraAlBorde(letra, S) {
   const arr = m.actualBoundingBoxAscent, aba = m.actualBoundingBoxDescent;
   const w = Math.max(1, izq + der), h = Math.max(1, arr + aba);
   const txt = `<text x="0" y="0" font-size="100" font-weight="900" font-family='Inter, "Helvetica Neue", Helvetica, Arial, sans-serif' fill="currentColor">${letra}</text>`;
-  // letras angostas: una sola pieza, con su proporción real, centrada
+  // letras angostas (i, l, t): una sola pieza, con su proporción real, centrada y de borde a borde en vertical
   // letras anchas: se estiran para llenar la casilla de borde a borde
   const angosta = (w / h) < 0.5;
   const modo = angosta ? 'xMidYMid meet' : 'none';
