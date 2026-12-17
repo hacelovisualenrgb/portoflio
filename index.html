@@ -16,7 +16,6 @@
 html{scroll-behavior:smooth}
 body{background:var(--negro);color:var(--tiza);font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.6;font-size:16px;overflow-x:hidden}
 a{color:inherit}
-/* textura de tiza sobre todo el fondo */
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.14;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 
@@ -25,13 +24,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
 .intro.salir{opacity:0;visibility:hidden}
 .intro-inner{text-align:center;display:flex;flex-direction:column;align-items:center;gap:40px;width:100%}
 .intro-titulo{font-size:clamp(56px,11vw,170px);font-weight:800;letter-spacing:-.05em;line-height:.9;filter:url(#tiza);color:var(--negro)}
-/* cada letra entra en diagonal, como el alfil */
 .ch{display:inline-block}
-@keyframes formar{
-  from{opacity:0;transform:translate(calc(var(--dx)*.6em),calc(var(--dy)*.6em))}
-  to{opacity:1;transform:none}
-}
-/* nombre dentro de una franja de tablero */
 .intro-nombre{position:relative;display:inline-block;padding:14px 26px;font-size:clamp(14px,2.2vw,22px);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--negro);background:#FFFFFF;animation:aparecer 1s .7s var(--ease) backwards}
 @keyframes aparecer{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .intro-btn{font:inherit;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.16em;background:var(--negro);color:var(--tiza);border:2px solid var(--negro);border-radius:999px;padding:16px 40px;cursor:pointer;animation:aparecer 1s 1.1s var(--ease) backwards;transition:background .3s,color .3s;filter:url(#tiza)}
@@ -40,14 +33,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
 /* barra de progreso */
 .progreso{position:fixed;top:0;left:0;height:3px;width:0;background:var(--tiza);z-index:20;box-shadow:0 0 8px rgba(241,239,232,.6)}
 
-/* navegación en carpetas: fondo sólido, corte recto, sin degradé */
+/* barra superior de la landing: solo el nombre, fondo negro sólido */
 nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:16px 4vw 0;background:var(--negro);z-index:10}
 .logo{font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;text-decoration:none;padding-bottom:12px;white-space:nowrap}
-.carpetas{display:flex;gap:6px;list-style:none;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--linea)}
-.carpetas::-webkit-scrollbar{display:none}
-.carpetas a{display:block;text-decoration:none;font-size:11px;text-transform:uppercase;letter-spacing:.12em;padding:10px 16px;border:1px solid var(--linea);border-bottom:none;border-radius:12px 12px 0 0;opacity:.45;white-space:nowrap;margin-bottom:-1px;transition:opacity .3s,background .3s,color .3s,text-shadow .3s}
-.carpetas a:hover{opacity:.9}
-.carpetas a.activo{opacity:1;color:#FFFFFF;font-weight:800;background:rgba(241,239,232,.14);border-color:var(--tiza);text-shadow:0 0 10px rgba(255,255,255,.7)}
 
 /* secciones */
 .capitulo{padding:170px 6vw 120px;border-bottom:1px solid var(--linea);position:relative}
@@ -127,6 +115,7 @@ body.vista-sobre .sobre-texto{display:none}
 .contacto ul{list-style:none;font-size:clamp(18px,2.2vw,26px);line-height:2;margin-top:40px}
 .contacto a{text-decoration:none;border-bottom:2px solid var(--tiza);transition:background .3s,color .3s}
 .contacto a:hover{background:var(--tiza);color:var(--negro)}
+.contacto .ver:hover{background:var(--negro);color:var(--tiza)}
 
 /* tableros de "ver proyecto": mismas piezas que la portada, en miniatura */
 .mini-fila{display:flex;align-items:center;gap:18px;margin-bottom:26px;flex-wrap:wrap}
@@ -185,18 +174,7 @@ footer{padding:40px 6vw;font-size:12px;display:flex;justify-content:space-betwee
   </div>
 </div>
 
-<nav>
-  <a class="logo" href="#inicio">Hacelo visual</a>
-  <ul class="carpetas">
-    <li><a href="#pagina-sobre" data-r="sobre">Sobre mí</a></li>
-    <li><a href="apertura.html" data-r="apertura">Apertura</a></li>
-    <li><a href="estrategia.html" data-r="estrategia">Estrategia</a></li>
-    <li><a href="redes.html" data-r="redes">Redes</a></li>
-    <li><a href="editorial.html" data-r="editorial">Editorial</a></li>
-    <li><a href="espacio.html" data-r="espacio">Espacio y packaging</a></li>
-    <li><a href="contacto.html" data-r="contacto">Contacto</a></li>
-  </ul>
-</nav>
+<nav><a class="logo" href="#inicio">Hacelo visual</a></nav>
 
 <main>
   <!-- portada del tablero -->
@@ -271,7 +249,7 @@ footer{padding:40px 6vw;font-size:12px;display:flex;justify-content:space-betwee
         <p class="desc">Trabajo de tesis con honores. El cliente eligió a nuestro grupo entre todos los equipos para desarrollar su proyecto completo.</p>
         <p class="rol">Mi rol: UX e investigación. Busqué la información, definí qué necesitaba el usuario y armé la base de estrategia de marketing.</p>
         <div class="tags"><span>UX</span><span>Investigación</span><span>Marketing</span><span>Redes</span><span>Editorial</span><span>Web</span></div>
-        <a class="ver" href="#">Ver proyecto →</a>
+        <a class="ver" href="apertura.html">Ver proyecto →</a>
       </div>
     </article>
   </section>
@@ -288,7 +266,7 @@ footer{padding:40px 6vw;font-size:12px;display:flex;justify-content:space-betwee
         <p class="desc">Estrategia de marketing diseñada a partir de la investigación previa sobre el público y sus necesidades.</p>
         <p class="rol">Mi rol: investigación de usuarios y base de la estrategia de marketing.</p>
         <div class="tags"><span>Marketing</span><span>Investigación</span><span>Estrategia</span></div>
-        <a class="ver" href="#">Ver proyecto →</a>
+        <a class="ver" href="estrategia.html">Ver proyecto →</a>
       </div>
     </article>
   </section>
@@ -305,7 +283,7 @@ footer{padding:40px 6vw;font-size:12px;display:flex;justify-content:space-betwee
         <p class="desc"><span class="pendiente">Completar con el proyecto de redes que quieras destacar (por ejemplo, el plan de contenido de Bioferia o un caso del curso de Community Manager).</span></p>
         <p class="rol">Mi rol: [por confirmar]</p>
         <div class="tags"><span>Community management</span><span>Contenido</span><span>Redes sociales</span></div>
-        <a class="ver" href="#">Ver proyecto →</a>
+        <a class="ver" href="redes.html">Ver proyecto →</a>
       </div>
     </article>
   </section>
@@ -322,7 +300,7 @@ footer{padding:40px 6vw;font-size:12px;display:flex;justify-content:space-betwee
         <p class="desc"><span class="pendiente">Descripción de la revista: tema, formato y decisiones de diseño.</span></p>
         <p class="rol">Mi rol: diseño editorial.</p>
         <div class="tags"><span>Editorial</span><span>Diagramación</span><span>Tipografía</span></div>
-        <a class="ver" href="#">Ver proyecto →</a>
+        <a class="ver" href="editorial.html">Ver proyecto →</a>
       </div>
     </article>
     <article class="project reveal">
@@ -333,7 +311,7 @@ footer{padding:40px 6vw;font-size:12px;display:flex;justify-content:space-betwee
         <p class="desc">Menú para el restaurante Maricía con estética de bodegón: diseño pensado para la carta y para la experiencia del comensal.</p>
         <p class="rol">Mi rol: diseño gráfico y maquetación del menú.</p>
         <div class="tags"><span>Packaging gastronómico</span><span>Ilustración</span><span>Diseño gráfico</span></div>
-        <a class="ver" href="#">Ver proyecto →</a>
+        <a class="ver" href="editorial.html">Ver proyecto →</a>
       </div>
     </article>
   </section>
@@ -350,7 +328,7 @@ footer{padding:40px 6vw;font-size:12px;display:flex;justify-content:space-betwee
         <p class="desc">Reversión del packaging de la marca de yerba, pensando en el usuario que la compra y en cómo la percibe en el punto de venta.</p>
         <p class="rol">Mi rol: investigación de usuarios y análisis de necesidades.</p>
         <div class="tags"><span>Packaging</span><span>Investigación</span><span>Marca</span></div>
-        <a class="ver" href="#">Ver proyecto →</a>
+        <a class="ver" href="espacio.html">Ver proyecto →</a>
       </div>
     </article>
     <article class="project reveal">
@@ -361,7 +339,7 @@ footer{padding:40px 6vw;font-size:12px;display:flex;justify-content:space-betwee
         <p class="desc">Espacio de exposición en la Rural para que la marca pueda mostrar sus productos, con un recorrido pensado paso a paso.</p>
         <p class="rol">Mi rol: investigación de usuarios y diseño del recorrido.</p>
         <div class="tags"><span>Experiencia de usuario</span><span>Espacio</span><span>Recorrido</span></div>
-        <a class="ver" href="#">Ver proyecto →</a>
+        <a class="ver" href="espacio.html">Ver proyecto →</a>
       </div>
     </article>
   </section>
@@ -370,10 +348,10 @@ footer{padding:40px 6vw;font-size:12px;display:flex;justify-content:space-betwee
   <section class="capitulo" id="contacto">
     <div class="contacto">
       <h2 class="reveal">Hablemos.<br>En el diseño nada es al azar.</h2>
-      <ul class="reveal">
-        <li><a href="mailto:hacelovisual@gmail.com">hacelovisual@gmail.com</a></li>
-        <li><a href="https://instagram.com/hacelovisual_" target="_blank" rel="noopener">@hacelovisual_</a></li>
-      </ul>
+      <div class="reveal" style="display:flex;gap:16px;flex-wrap:wrap;margin-top:40px">
+        <a class="ver" href="mailto:hacelovisual@gmail.com">Contactarse</a>
+        <a class="ver" href="https://instagram.com/hacelovisual_" target="_blank" rel="noopener">Redes sociales</a>
+      </div>
     </div>
   </section>
 </main>
@@ -429,14 +407,6 @@ function actualizarProgreso() {
   barra.style.width = (p * 100) + '%';
 }
 window.addEventListener('scroll', actualizarProgreso, { passive: true });
-
-// 5) carpetas: cada una lleva a su capítulo desarrollado y se marca el que está en pantalla
-const carpetas = document.querySelectorAll('.carpetas a');
-// las carpetas se marcan solo cuando se abre la página de Sobre mí; en la landing ninguna queda en blanco
-function marcarCarpeta() {
-  const enSobre = document.body.classList.contains('vista-sobre');
-  carpetas.forEach(a => a.classList.toggle('activo', enSobre && a.dataset.r === 'sobre'));
-}
 
 // 6) tablero de la portada: filas exactas, casillas cuadradas,
 // letras del mismo tamaño que la casilla. Cada letra es una pieza que se mueve en diagonal.
@@ -604,25 +574,16 @@ tableroHero.addEventListener('click', e => {
   else deseleccionar();
 });
 
-// navegación: "Sobre mí" de la barra abre su propia página; el resto baja hasta el capítulo
-function irA(hash) {
-  const enSobre = hash === '#pagina-sobre';
-  document.body.classList.toggle('vista-sobre', enSobre);
-  marcarCarpeta();
-  const destino = document.getElementById(enSobre ? 'sobre' : hash.slice(1));
-  if (!destino) return;
-  destino.scrollIntoView({ behavior: enSobre ? 'auto' : 'smooth', block: 'start' });
-  history.replaceState(null, '', hash);
-}
-document.querySelectorAll('.chapters a, .carpetas a, .logo, .conocer').forEach(a => {
+// navegación: los enlaces del índice bajan hasta el capítulo
+document.querySelectorAll('.chapters a').forEach(a => {
   a.addEventListener('click', e => {
     const hash = a.getAttribute('href');
     if (!hash || !hash.startsWith('#')) return;
     e.preventDefault();
-    irA(hash);
+    const destino = document.getElementById(hash.slice(1));
+    if (destino) destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 });
-if (location.hash === '#pagina-sobre') irA('#pagina-sobre');
 
 window.addEventListener('resize', iniciarTablero);
 iniciarTablero();
