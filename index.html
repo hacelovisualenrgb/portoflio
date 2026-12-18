@@ -42,7 +42,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
 
 /* navegación en carpetas: fondo sólido, corte recto, sin degradé */
 nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:16px 4vw 0;background:var(--negro);z-index:10}
-.logo{font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;text-decoration:none;padding-bottom:12px;white-space:nowrap}
+.logo{font-size:20px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;text-decoration:none;padding-bottom:12px;white-space:nowrap}
 .carpetas{display:flex;gap:6px;list-style:none;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--linea)}
 .carpetas::-webkit-scrollbar{display:none}
 .carpetas a{display:block;text-decoration:none;font-size:11px;text-transform:uppercase;letter-spacing:.12em;padding:10px 16px;border:1px solid var(--linea);border-bottom:none;border-radius:12px 12px 0 0;opacity:.45;white-space:nowrap;margin-bottom:-1px;transition:opacity .3s,background .3s,color .3s,text-shadow .3s}
@@ -390,6 +390,11 @@ titulo.textContent = '';
 
 // 2) botón: cierra la portada
 const intro = document.getElementById('intro');
+// la portada aparece la primera vez que se abre la web; al volver desde un capítulo no se muestra de nuevo
+try {
+  if (sessionStorage.getItem('intro-visto')) { intro.style.display = 'none'; }
+  else { sessionStorage.setItem('intro-visto', '1'); }
+} catch (err) { /* sin sessionStorage, la portada se muestra siempre */ }
 document.getElementById('irPortfolio').addEventListener('click', () => {
   intro.classList.add('salir');
   setTimeout(() => { intro.style.display = 'none'; }, 800);
@@ -415,6 +420,14 @@ function actualizarProgreso() {
   barra.style.width = (p * 100) + '%';
 }
 window.addEventListener('scroll', actualizarProgreso, { passive: true });
+
+// 5) carpetas: cada una lleva a su capítulo desarrollado y se marca el que está en pantalla
+const carpetas = document.querySelectorAll('.carpetas a');
+// las carpetas se marcan solo cuando se abre la página de Sobre mí; en la landing ninguna queda en blanco
+function marcarCarpeta() {
+  const enSobre = document.body.classList.contains('vista-sobre');
+  carpetas.forEach(a => a.classList.toggle('activo', enSobre && a.dataset.r === 'sobre'));
+}
 
 // 6) tablero de la portada: filas exactas, casillas cuadradas,
 // letras del mismo tamaño que la casilla. Cada letra es una pieza que se mueve en diagonal.
@@ -597,6 +610,7 @@ document.querySelectorAll('.chapters a, .logo').forEach(a => {
     irA(hash);
   });
 });
+
 
 window.addEventListener('resize', iniciarTablero);
 iniciarTablero();
