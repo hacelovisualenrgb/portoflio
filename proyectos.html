@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyectos · Guadalupe Menéndez</title>
+<style>
+:root{--negro:#0E0E0D;--tiza:#F1EFE8;--tiza-suave:rgba(241,239,232,.6);--linea:rgba(241,239,232,.22)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--negro);color:var(--tiza);font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.6;font-size:16px;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:16px 4vw 0;background:var(--negro);z-index:10}
+.logo{font-size:20px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;padding-bottom:12px;white-space:nowrap}
+.btn-nav{font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;border:2px solid var(--tiza);border-radius:999px;padding:8px 18px;background:var(--negro);color:var(--tiza);transition:background .3s,color .3s;margin-bottom:12px}
+.btn-nav:hover{background:var(--tiza);color:var(--negro)}
+main{padding:110px 6vw 120px}
+.volver{display:inline-block;margin-bottom:50px;font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;opacity:.7}
+.volver:hover{opacity:1}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.2em;margin-bottom:22px;color:var(--tiza-suave)}
+h1{font-size:clamp(44px,7vw,96px);line-height:.95;font-weight:800;letter-spacing:-.03em;margin-bottom:60px}
+.lista{list-style:none;border-top:2px solid var(--tiza)}
+.lista li{border-bottom:1px solid var(--linea)}
+.lista a{display:grid;grid-template-columns:90px 1.2fr 2fr 170px;gap:24px;padding:30px 20px;align-items:center;transition:background .3s}
+.lista a:hover{background:rgba(241,239,232,.05)}
+.n{font-size:14px;letter-spacing:.1em;color:var(--tiza-suave)}
+.t{font-size:clamp(22px,2.6vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.d{font-size:15px;color:var(--tiza-suave)}
+.c{font-size:13px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;text-align:right}
+@media (max-width:860px){nav{flex-direction:column;align-items:stretch;gap:0;padding-top:12px}.lista a{grid-template-columns:50px 1fr;gap:10px}.d,.c{grid-column:2;text-align:left}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html#inicio">Hacelo visual</a>
+  <a class="btn-nav" href="contactos.html">Contactos</a>
+</nav>
+<main>
+  <a class="volver" href="index.html#capitulos">← Volver</a>
+  <div class="label">Proyectos</div>
+  <h1>Proyectos</h1>
+  <ul class="lista">
+    <li><a href="apertura.html"><span class="n">01</span><span class="t">Bioferia: proyecto de tesis completo</span><span class="d">Tesis con honores. Mi rol: UX e investigación, con la base de estrategia de marketing.</span><span class="c">2026 · En equipo →</span></a></li>
+    <li><a href="estrategia.html"><span class="n">02</span><span class="t">Nespresso: estrategia de marketing</span><span class="d">Estrategia de marketing a partir de la investigación previa sobre el público.</span><span class="c">[Año] →</span></a></li>
+    <li><a href="redes.html"><span class="n">03</span><span class="t">Estrategia de contenido para redes</span><span class="d">Community management y estrategias de contenido.</span><span class="c">[Año] →</span></a></li>
+    <li><a href="editorial.html"><span class="n">04</span><span class="t">Revista editorial</span><span class="d">Diseño editorial de la revista.</span><span class="c">[Año] →</span></a></li>
+    <li><a href="editorial.html"><span class="n">05</span><span class="t">Menú para Maricía</span><span class="d">Menú estilo bodegón pensado para la carta y la experiencia del comensal.</span><span class="c">[Año] →</span></a></li>
+    <li><a href="espacio.html"><span class="n">06</span><span class="t">CBC: reversión de packaging de yerba</span><span class="d">Packaging pensado desde el usuario que compra y su percepción en el punto de venta.</span><span class="c">[Año] · En equipo →</span></a></li>
+    <li><a href="espacio.html"><span class="n">07</span><span class="t">CBC: stand y recorrido en la Rural</span><span class="d">Espacio de exposición con un recorrido pensado paso a paso.</span><span class="c">[Año] · En equipo →</span></a></li>
+  </ul>
+</main>
+</body>
+</html>
