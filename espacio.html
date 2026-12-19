@@ -22,7 +22,7 @@ main{padding:110px 6vw 120px}
 .volver{display:inline-block;margin-bottom:50px;font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;text-decoration:none;opacity:.7}
 .volver:hover{opacity:1}
 .label{font-size:12px;text-transform:uppercase;letter-spacing:.2em;margin-bottom:22px;color:var(--tiza-suave)}
-h1{font-size:clamp(44px,7vw,96px);line-height:.95;font-weight:800;letter-spacing:-.03em;margin-bottom:60px;filter:url(#tiza)}
+h1{font-size:clamp(44px,7vw,96px);line-height:.95;font-weight:800;letter-spacing:-.03em;margin-bottom:60px}
 .project{display:grid;grid-template-columns:1fr 1.5fr;gap:60px;padding:70px 0;border-top:1px solid var(--tiza)}
 .project .meta{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;color:var(--tiza-suave)}
 .project h3{font-size:clamp(30px,3.6vw,48px);line-height:1;font-weight:800;letter-spacing:-.03em;margin-bottom:20px}
@@ -31,16 +31,13 @@ h1{font-size:clamp(44px,7vw,96px);line-height:.95;font-weight:800;letter-spacing
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
 .tags span{border:1px solid var(--tiza-suave);padding:3px 11px;font-size:12px;border-radius:99px}
 .team{display:inline-block;background:var(--tiza);color:var(--negro);font-size:10px;padding:3px 9px;letter-spacing:.1em;text-transform:uppercase;margin-left:10px}
-.imagen{aspect-ratio:4/3;border:1px dashed var(--tiza-suave);background:repeating-linear-gradient(45deg,rgba(241,239,232,.09) 0 2px,transparent 2px 16px);display:flex;align-items:center;justify-content:center;font-size:13px;text-align:center;padding:20px;color:var(--tiza-suave)}
+.foto-proyecto{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--tiza-suave)}
 .ver{display:inline-block;font:inherit;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;background:var(--tiza);color:var(--negro);border:2px solid var(--tiza);border-radius:999px;padding:14px 28px;transition:background .3s,color .3s}
 .ver:hover{background:var(--negro);color:var(--tiza)}
 @media (max-width:860px){nav{flex-direction:column;align-items:stretch;gap:0;padding-top:12px}.project{grid-template-columns:1fr;gap:30px}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="tiza"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="ruido"/><feDisplacementMap in="SourceGraphic" in2="ruido" scale="3"/></filter>
-</svg>
 <nav>
   <a class="logo" href="index.html#inicio">Hacelo visual</a>
   <ul class="carpetas">
@@ -58,22 +55,22 @@ h1{font-size:clamp(44px,7vw,96px);line-height:.95;font-weight:800;letter-spacing
   <div class="label">05 · Espacio y packaging</div>
   <h1>Espacio y packaging</h1>
   <article class="project">
-    <div class="imagen">Imagen pendiente<br>CBC · packaging yerba</div>
+    <img class="foto-proyecto" src="redise%C3%B1oyerba.png" alt="Rediseño de packaging de yerba para CBC">
     <div>
-      <div class="meta">05.01 · [Año] <span class="team">En equipo</span></div>
+      <div class="meta">05.01 · 2025 <span class="team">En equipo</span></div>
       <h3>CBC: reversión de packaging de yerba</h3>
-      <p class="desc">Reversión del packaging de la marca de yerba, pensando en el usuario que la compra y en cómo la percibe en el punto de venta.</p>
-      <p class="rol">Mi rol: investigación de usuarios y análisis de necesidades.</p>
+      <p class="desc">Propuesta para CBC que transforma el consumo tradicional de yerba mate en una experiencia interactiva y personalizada.</p>
+      <p class="rol">Mi rol: investigación, experiencia de usuario y desarrollo conceptual.</p>
       <div class="tags"><span>Packaging</span><span>Investigación</span><span>Marca</span></div>
       <a class="ver" href="#">Ver proyecto →</a>
     </div>
   </article>
   <article class="project">
-    <div class="imagen">Imagen pendiente<br>CBC · stand en la Rural</div>
+    <img class="foto-proyecto" src="portadastand.png" alt="Stand de CBC en La Rural">
     <div>
-      <div class="meta">05.02 · [Año] <span class="team">En equipo</span></div>
+      <div class="meta">05.02 · 2025 <span class="team">En equipo</span></div>
       <h3>CBC: stand y recorrido en la Rural</h3>
-      <p class="desc">Espacio de exposición en la Rural para que la marca pueda mostrar sus productos, con un recorrido pensado paso a paso.</p>
+      <p class="desc">Espacio de exposición en La Rural para CBC, con un recorrido pensado paso a paso para presentar sus productos.</p>
       <p class="rol">Mi rol: investigación de usuarios y diseño del recorrido.</p>
       <div class="tags"><span>Experiencia de usuario</span><span>Espacio</span><span>Recorrido</span></div>
       <a class="ver" href="#">Ver proyecto →</a>
