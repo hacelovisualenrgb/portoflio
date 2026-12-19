@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contactos · Guadalupe Menéndez</title>
+<style>
+:root{--negro:#0E0E0D;--tiza:#F1EFE8;--tiza-suave:rgba(241,239,232,.6);--linea:rgba(241,239,232,.22)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--negro);color:var(--tiza);font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.6;font-size:16px;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:16px 4vw 0;background:var(--negro);z-index:10}
+.logo{font-size:20px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;padding-bottom:12px;white-space:nowrap}
+.btn-nav{font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;border:2px solid var(--tiza);border-radius:999px;padding:8px 18px;background:var(--negro);color:var(--tiza);transition:background .3s,color .3s;margin-bottom:12px}
+.btn-nav:hover{background:var(--tiza);color:var(--negro)}
+main{padding:110px 6vw 120px}
+.volver{display:inline-block;margin-bottom:50px;font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;opacity:.7}
+.volver:hover{opacity:1}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.2em;margin-bottom:22px;color:var(--tiza-suave)}
+h1{font-size:clamp(44px,7vw,96px);line-height:.95;font-weight:800;letter-spacing:-.03em;margin-bottom:60px}
+.contactos{list-style:none;border-top:2px solid var(--tiza)}
+.contactos li{border-bottom:1px solid var(--linea)}
+.contactos a{display:grid;grid-template-columns:180px 1fr 40px;gap:24px;padding:34px 20px;align-items:center;transition:background .3s}
+.contactos a:hover{background:rgba(241,239,232,.05)}
+.k{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--tiza-suave)}
+.v{font-size:clamp(22px,3vw,44px);font-weight:800;letter-spacing:-.02em}
+.f{font-size:24px;text-align:right}
+@media (max-width:860px){nav{flex-direction:column;align-items:stretch;gap:0;padding-top:12px}.contactos a{grid-template-columns:1fr 30px;gap:8px}.k{grid-column:1 / -1}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html#inicio">Hacelo visual</a>
+  <a class="btn-nav" href="proyectos.html">Proyectos</a>
+</nav>
+<main>
+  <a class="volver" href="index.html#contacto">← Volver</a>
+  <div class="label">Contactos</div>
+  <h1>Hablemos.<br>En el diseño nada es al azar.</h1>
+  <ul class="contactos">
+    <li><a href="mailto:hacelovisual@gmail.com"><span class="k">Email</span><span class="v">hacelovisual@gmail.com</span><span class="f">→</span></a></li>
+    <li><a href="tel:2246439053"><span class="k">Teléfono</span><span class="v">2246439053</span><span class="f">→</span></a></li>
+    <li><a href="https://instagram.com/hacelovisual_" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">@hacelovisual_</span><span class="f">→</span></a></li>
+    <li><a href="https://instagram.com/lupemenendezz" target="_blank" rel="noopener"><span class="k">Instagram personal</span><span class="v">@lupemenendezz</span><span class="f">→</span></a></li>
+    <li><a href="#"><span class="k">LinkedIn</span><span class="v">Guadalupe Menéndez</span><span class="f">→</span></a></li>
+  </ul>
+</main>
+</body>
+</html>
