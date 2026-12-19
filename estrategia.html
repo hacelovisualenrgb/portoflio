@@ -22,7 +22,7 @@ main{padding:110px 6vw 120px}
 .volver{display:inline-block;margin-bottom:50px;font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;text-decoration:none;opacity:.7}
 .volver:hover{opacity:1}
 .label{font-size:12px;text-transform:uppercase;letter-spacing:.2em;margin-bottom:22px;color:var(--tiza-suave)}
-h1{font-size:clamp(44px,7vw,96px);line-height:.95;font-weight:800;letter-spacing:-.03em;margin-bottom:60px;filter:url(#tiza)}
+h1{font-size:clamp(44px,7vw,96px);line-height:.95;font-weight:800;letter-spacing:-.03em;margin-bottom:60px}
 .project{display:grid;grid-template-columns:1fr 1.5fr;gap:60px;padding:70px 0;border-top:1px solid var(--tiza)}
 .project .meta{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;color:var(--tiza-suave)}
 .project h3{font-size:clamp(30px,3.6vw,48px);line-height:1;font-weight:800;letter-spacing:-.03em;margin-bottom:20px}
@@ -30,17 +30,14 @@ h1{font-size:clamp(44px,7vw,96px);line-height:.95;font-weight:800;letter-spacing
 .project .rol{font-weight:600;margin-bottom:22px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
 .tags span{border:1px solid var(--tiza-suave);padding:3px 11px;font-size:12px;border-radius:99px}
+.foto-proyecto{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--tiza-suave)}
 .imagen{aspect-ratio:4/3;border:1px dashed var(--tiza-suave);background:repeating-linear-gradient(45deg,rgba(241,239,232,.09) 0 2px,transparent 2px 16px);display:flex;align-items:center;justify-content:center;font-size:13px;text-align:center;padding:20px;color:var(--tiza-suave)}
 .ver{display:inline-block;font:inherit;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.12em;text-decoration:none;background:var(--tiza);color:var(--negro);border:2px solid var(--tiza);border-radius:999px;padding:14px 28px;transition:background .3s,color .3s}
 .ver:hover{background:var(--negro);color:var(--tiza)}
-.pendiente{opacity:.55;font-style:italic}
 @media (max-width:860px){nav{flex-direction:column;align-items:stretch;gap:0;padding-top:12px}.project{grid-template-columns:1fr;gap:30px}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="tiza"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="ruido"/><feDisplacementMap in="SourceGraphic" in2="ruido" scale="3"/></filter>
-</svg>
 <nav>
   <a class="logo" href="index.html#inicio">Hacelo visual</a>
   <ul class="carpetas">
@@ -58,9 +55,9 @@ h1{font-size:clamp(44px,7vw,96px);line-height:.95;font-weight:800;letter-spacing
   <div class="label">02 · Estrategia</div>
   <h1>Estrategia</h1>
   <article class="project">
-    <div class="imagen">Imagen pendiente<br>Nespresso · estrategia</div>
+    <img class="foto-proyecto" src="portadamkt.png" alt="Estrategia de marketing para Nespresso">
     <div>
-      <div class="meta">02.01 · [Año]</div>
+      <div class="meta">02.01 · 2025</div>
       <h3>Nespresso: estrategia de marketing</h3>
       <p class="desc">Estrategia de marketing diseñada a partir de la investigación previa sobre el público y sus necesidades.</p>
       <p class="rol">Mi rol: investigación de usuarios y base de la estrategia de marketing.</p>
